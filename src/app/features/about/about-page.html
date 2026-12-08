@@ -1,0 +1,106 @@
+<section class="about-band" data-testid="page-about">
+  <div class="container">
+    <div class="about-hero">
+      <div class="about-copy about-reveal">
+        <p class="kicker">{{ store.copy().aboutEyebrow }}</p>
+        <h1 class="display-heading about-title">{{ store.copy().aboutTitle }}</h1>
+        <p class="about-p">{{ store.copy().aboutP1 }}</p>
+        <p class="about-p">{{ store.copy().aboutP2 }}</p>
+        <p class="about-p">{{ store.copy().aboutP3 }}</p>
+        <div class="about-cta">
+          <a class="btn-quiet-solid" routerLink="/collection">
+            {{ store.copy().heroCtaPrimary }}
+          </a>
+        </div>
+      </div>
+
+      <div class="about-visual seamless-frame about-reveal">
+        <img
+          src="/images/about-atelier.jpg"
+          [alt]="store.copy().aboutTitle"
+          width="640"
+          height="480"
+        />
+      </div>
+    </div>
+
+    <ul class="pillars-grid">
+      <li class="pillar-item about-reveal">
+        <span class="pillar-num" dir="ltr">01</span>
+        <h2 class="display-heading pillar-title">{{ store.copy().pillar1Title }}</h2>
+        <p class="pillar-body">{{ store.copy().pillar1Body }}</p>
+      </li>
+      <li class="pillar-item about-reveal">
+        <span class="pillar-num" dir="ltr">02</span>
+        <h2 class="display-heading pillar-title">{{ store.copy().pillar2Title }}</h2>
+        <p class="pillar-body">{{ store.copy().pillar2Body }}</p>
+      </li>
+      <li class="pillar-item about-reveal">
+        <span class="pillar-num" dir="ltr">03</span>
+        <h2 class="display-heading pillar-title">{{ store.copy().pillar3Title }}</h2>
+        <p class="pillar-body">{{ store.copy().pillar3Body }}</p>
+      </li>
+    </ul>
+
+    <!-- Sensory Raw Materials Triptych -->
+    <div class="ingredients-triptych">
+      <div class="triptych-card seamless-frame">
+        <img src="/images/mood-aquatic-notes.jpg" alt="Mint & Bergamot" width="480" height="360" />
+      </div>
+      <div class="triptych-card seamless-frame">
+        <img src="/images/mood-spice-notes.jpg" alt="Cardamom, Pepper & Cedar" width="480" height="360" />
+      </div>
+      <div class="triptych-card seamless-frame">
+        <img src="/images/mood-saffron-amber.jpg" alt="Saffron & Raw Amber" width="480" height="360" />
+      </div>
+    </div>
+
+    <!-- Packaging & Free Sample Policy -->
+    <div class="packaging-band" data-testid="about-packaging">
+      <div>
+        <p class="kicker">{{ store.copy().packagingEyebrow }}</p>
+        <h2 class="display-heading pack-title">{{ store.copy().packagingTitle }}</h2>
+        <p class="about-p">{{ store.copy().packagingBody }}</p>
+      </div>
+      <div class="concierge-box">
+        <span>{{ store.copy().conciergeHeading }}</span>
+        <a
+          class="btn-quiet-line"
+          href="https://wa.me/201000000000"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="whatsapp-concierge-link"
+        >
+          {{ store.copy().whatsappCta }}
+        </a>
+      </div>
+    </div>
+
+    <!-- Transparent FAQ Accordion -->
+    <div class="faq-band" data-testid="about-faq">
+      <p class="kicker">{{ store.copy().faqEyebrow }}</p>
+      <h2 class="display-heading faq-heading">{{ store.copy().faqTitle }}</h2>
+      <div class="faq-list">
+        @for (item of faqs; track item.id) {
+          <div class="faq-item" [class.is-open]="openFaqId() === item.id">
+            <button
+              type="button"
+              class="faq-trigger"
+              [attr.data-testid]="'faq-btn-' + item.id"
+              [attr.aria-expanded]="openFaqId() === item.id"
+              (click)="toggleFaq(item.id)"
+            >
+              <span>{{ store.t(item.question) }}</span>
+              <span class="faq-sign">{{ openFaqId() === item.id ? '−' : '+' }}</span>
+            </button>
+            @if (openFaqId() === item.id) {
+              <p class="faq-answer" [attr.data-testid]="'faq-ans-' + item.id">
+                {{ store.t(item.answer) }}
+              </p>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,266 @@
+.hero-band {
+  min-height: calc(100svh - 108px);
+  display: flex;
+  align-items: center;
+  padding: 2rem 0 3.5rem;
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.hero-heading {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.hero-mark {
+  font-size: clamp(3.2rem, 6.2vw, 5.2rem);
+  color: var(--ivory);
+  line-height: 1.05;
+}
+
+.hero-sub {
+  font-size: clamp(1.35rem, 2.5vw, 2.1rem);
+  color: var(--gold);
+  line-height: 1.35;
+}
+
+.hero-lead {
+  font-size: clamp(0.96rem, 1.2vw, 1.05rem);
+  font-weight: 300;
+  color: var(--ivory-muted);
+  max-width: 520px;
+  margin-bottom: 2rem;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero-visual-wrap {
+  aspect-ratio: 3 / 4;
+  max-width: 450px;
+  width: 100%;
+  margin-inline-start: auto;
+}
+
+.featured-band {
+  padding: clamp(4rem, 9vh, 6rem) 0;
+  border-top: 1px solid var(--gold-hairline);
+}
+
+.band-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 2.75rem;
+}
+
+.band-title {
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 1.75rem;
+}
+
+.featured-card {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--gold-hairline);
+  transition: border-color 0.28s ease;
+}
+
+.featured-card:hover {
+  border-color: var(--gold);
+}
+
+.featured-visual {
+  aspect-ratio: 4 / 5;
+}
+
+.featured-info {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.featured-meta {
+  font-size: 0.76rem;
+  color: var(--gold);
+}
+
+.featured-name {
+  font-size: 1.55rem;
+}
+
+.featured-hook {
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: var(--ivory-muted);
+}
+
+.featured-foot {
+  margin-top: 0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.84rem;
+}
+
+.featured-price {
+  color: var(--ivory);
+}
+
+.featured-cta {
+  color: var(--gold);
+}
+
+.invitations-band {
+  padding: clamp(3.5rem, 8vh, 5.5rem) 0;
+  border-top: 1px solid var(--gold-hairline);
+}
+
+.invitations-stack {
+  display: grid;
+  gap: 2.75rem;
+}
+
+.invitations-layout {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.invitations-visual {
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--gold-hairline);
+}
+
+.split-block {
+  display: grid;
+  justify-items: start;
+  gap: 0.7rem;
+}
+
+.finder-invite-strip {
+  padding: 2rem clamp(1.25rem, 3vw, 2.5rem);
+  background: linear-gradient(135deg, rgba(201, 168, 106, 0.08) 0%, rgba(14, 11, 9, 0.95) 100%);
+  border: 1px solid var(--gold-hairline);
+  border-radius: 2px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+}
+
+.finder-invite-strip .split-body {
+  max-width: 560px;
+}
+
+.split-title {
+  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+}
+
+.split-body {
+  font-size: 0.96rem;
+  font-weight: 400;
+  color: var(--ivory-muted);
+}
+
+.guarantee-list {
+  list-style: none;
+  margin: 0.25rem 0 0.5rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.35rem;
+  font-size: 0.84rem;
+  color: var(--gold-bright);
+}
+
+.guarantee-list li::before {
+  content: '✓ ';
+  color: var(--gold);
+}
+
+@media (max-width: 1023px) and (min-width: 640px) {
+  .hero-band {
+    min-height: auto;
+    padding: 2.25rem 0 3rem;
+  }
+
+  .hero-layout {
+    grid-template-columns: 1.05fr 0.85fr;
+    gap: 2rem;
+  }
+
+  .hero-visual-wrap {
+    max-width: 320px;
+  }
+
+  .featured-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .featured-card:nth-child(3) {
+    grid-column: 1 / -1;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .invitations-layout {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero-band {
+    min-height: auto;
+    padding: 1.5rem 0 2.5rem;
+  }
+
+  .hero-layout,
+  .featured-grid,
+  .invitations-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual-wrap {
+    margin-inline: auto;
+    max-width: 260px;
+  }
+
+  .featured-visual {
+    aspect-ratio: 4 / 3;
+  }
+
+  .featured-band,
+  .invitations-band {
+    padding: 2.5rem 0;
+  }
+
+  .invitations-visual {
+    aspect-ratio: 16 / 9;
+  }
+
+  .finder-invite-strip .btn-quiet-line {
+    width: 100%;
+    min-height: 46px;
+  }
+}

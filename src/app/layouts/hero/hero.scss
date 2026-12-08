@@ -1,0 +1,4 @@
+.hero { min-height: 100vh; position: relative; overflow-x: hidden; }
+.hero-bg { position: absolute; inset:0; background-size: cover; background-position: center; }
+.hero-title { position: relative; z-index:2; margin:0; font-size:4rem; line-height:1.1; color:#1e1e1e; }
+.hero-sub { position:relative; z-index:2; margin-top:1rem; font-size:1.5rem; color:#6b6b6b; }

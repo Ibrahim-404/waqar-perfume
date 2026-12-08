@@ -1,0 +1,12 @@
+<h2>Perfume Dashboard</h2>
+<p>Scroll position: <strong>{{ scrollY }}</strong> px</p>
+<label>
+  <input type="checkbox" id="3dToggle" [(ngModel)]="enable3D" (change)="on3DToggle()">
+  Enable 3D effect
+</label>
+@if (enable3D) {
+  <p>3D effect: <em>active</em></p>
+} @else {
+  <p>3D effect: <em>inactive</em></p>
+}
+<button (click)="scrollToTop()">Top</button>

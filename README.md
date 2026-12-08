@@ -1,59 +1,31 @@
-# PerfumeUi
+# waqar-perfume — وقار للعطور (`WAQAR`)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.32.
+متجر وتجربة تفاعلية لدار **«وقار» (`WAQAR`)** للعطور التركيب الفاخرة — مبني بـ **Angular 21** و**GSAP ScrollTrigger** و**SCSS** بدعم ثنائي اللغة الكامل (`AR RTL` / `EN LTR`).
 
-## Development server
+## المزايا الرئيسية
+- **واجهة رئيسية ملمومة (`/`):** عرض افتتاحي تفاعلي + توقيعات الدار مع كشف المكونات + ضمان العيّنة الـ 2 مل + دعوة مستشار العطور.
+- **المجموعة (`/collection`):** فلترة فورية حسب الخط العطري (`عالمي` / `شرقي`) والموسم (`صيفي` / `شتوي` / `معتّقة`).
+- **صفحة معاينة العطر (`/scent/:slug`):** صندوق شراء متكامل فوق الطيّة (`30 / 50 / 100 مل`)، مبدّل القارورة/المكونات، مقاييس الثبات والفوحان، والخط الزمني لتدرّج الرائحة، مع شريط شراء سفلي متكيّف للموبايل.
+- **مستشار العطور (`/finder`):** نظام توصية موزون من 4 خطوات يحدد البصمة العطرية ونسبة التطابق.
+- **السلة وإتمام الطلب:** حساب توصيل المحافظات وحد التوصيل المجاني (`900 ج.م`)، التحقق من رقم الموبايل المصري، الدفع عند الاستلام أو `InstaPay`، وكود تأكيد الطلب.
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## التشغيل والاختبارات
 
 ```bash
-ng generate component component-name
+# تشغيل خادم التطوير المحلي (http://localhost:4200/)
+npm start
+
+# بناء نسخة الإنتاج
+npm run build
+
+# اختبارات الوحدات (Vitest)
+npx ng test --watch=false
+
+# اختبارات المتصفح الشاملة (Playwright: Desktop & Mobile)
+npm run test:e2e
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## التوثيق المعماري
+راجع الدليل التفصيلي للتصميم والتقنيات المستخدمة في:
+- [`docs/WAQAR_FULL_SPEC_AND_TECH_HANDOFF.md`](docs/WAQAR_FULL_SPEC_AND_TECH_HANDOFF.md)
+- [`docs/WAQAR_CONCEPT_AND_IMPLEMENTATION_PLAN.md`](docs/WAQAR_CONCEPT_AND_IMPLEMENTATION_PLAN.md)

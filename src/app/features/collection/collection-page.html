@@ -1,0 +1,138 @@
+<section class="page-band" data-testid="page-collection">
+  <div class="container">
+    <header class="page-head">
+      <p class="kicker">{{ store.copy().collectionEyebrow }}</p>
+      <h1 class="display-heading page-title">{{ store.copy().collectionTitle }}</h1>
+      <p class="page-lead">{{ store.copy().collectionLead }}</p>
+    </header>
+
+    <div class="filter-bar">
+      <div class="filter-row" role="group">
+        <button
+          type="button"
+          class="tab-btn"
+          [class.is-active]="selectedLine() === 'all'"
+          data-testid="filter-line-all"
+          (click)="setLine('all')"
+        >
+          {{ store.copy().lineAll }}
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          [class.is-active]="selectedLine() === 'western'"
+          data-testid="filter-line-western"
+          (click)="setLine('western')"
+        >
+          {{ store.copy().lineWestern }}
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          [class.is-active]="selectedLine() === 'eastern'"
+          data-testid="filter-line-eastern"
+          (click)="setLine('eastern')"
+        >
+          {{ store.copy().lineEastern }}
+        </button>
+      </div>
+
+      <div class="filter-row" role="group">
+        <button
+          type="button"
+          class="tab-btn"
+          [class.is-active]="selectedSeason() === 'all'"
+          data-testid="filter-season-all"
+          (click)="setSeason('all')"
+        >
+          {{ store.copy().seasonAll }}
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          [class.is-active]="selectedSeason() === 'summer'"
+          data-testid="filter-season-summer"
+          (click)="setSeason('summer')"
+        >
+          {{ store.copy().seasonSummer }}
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          [class.is-active]="selectedSeason() === 'winter'"
+          data-testid="filter-season-winter"
+          (click)="setSeason('winter')"
+        >
+          {{ store.copy().seasonWinter }}
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          [class.is-active]="selectedSeason() === 'aged'"
+          data-testid="filter-season-aged"
+          (click)="setSeason('aged')"
+        >
+          {{ store.copy().seasonAged }}
+        </button>
+      </div>
+    </div>
+
+    @if (filteredPerfumes().length === 0) {
+      <div class="empty-box" data-testid="empty-filter">
+        <p>{{ store.copy().emptyFilter }}</p>
+        <button
+          type="button"
+          class="btn-quiet-line"
+          (click)="setLine('all'); setSeason('all')"
+        >
+          {{ store.copy().resetFilter }}
+        </button>
+      </div>
+    } @else {
+      <div class="catalog-grid">
+        @for (perfume of filteredPerfumes(); track perfume.id) {
+          <a
+            class="catalog-card scent-swap-card"
+            [routerLink]="['/scent', perfume.slug]"
+            data-testid="perfume-card"
+          >
+            <div class="catalog-visual scent-swap-visual seamless-frame">
+              <img
+                class="img-primary"
+                [src]="perfume.image"
+                [alt]="store.t(perfume.name)"
+                width="640"
+                height="480"
+              />
+              <img
+                class="img-atmosphere"
+                [src]="perfume.atmosphereImage"
+                [alt]="store.t(perfume.notes.heart)"
+                width="640"
+                height="480"
+              />
+              <div class="hover-notes" aria-hidden="true">
+                <span>{{ store.t(perfume.notes.top) }}</span>
+                <span>{{ store.t(perfume.notes.base) }}</span>
+              </div>
+            </div>
+
+            <div class="catalog-body">
+              <span class="catalog-meta">
+                {{ perfume.indexCode }} · {{ store.t(perfume.lineLabel) }} · {{ store.t(perfume.seasonLabel) }}
+              </span>
+              <h2 class="display-heading catalog-name">{{ store.t(perfume.name) }}</h2>
+              <p class="catalog-hook">{{ store.t(perfume.hook) }}</p>
+              <div class="catalog-foot">
+                <span class="catalog-price">
+                  {{ store.copy().startsFrom }} {{ store.formatPrice(perfume.prices[30]) }}
+                </span>
+                <span class="catalog-cta">{{ store.copy().previewBtn }}</span>
+              </div>
+            </div>
+          </a>
+        }
+      </div>
+    }
+  </div>
+</section>

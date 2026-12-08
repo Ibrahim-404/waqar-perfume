@@ -1,0 +1,193 @@
+@if (perfume(); as item) {
+  <section class="detail-band" data-testid="page-scent-detail">
+    <div class="container">
+      <div class="back-row">
+        <a class="link-editorial" routerLink="/collection">
+          {{ store.copy().backToCollection }}
+        </a>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-visual-col detail-animate">
+          <div class="detail-image seamless-frame">
+            <img [src]="activeImage()" [alt]="store.t(item.name)" width="720" height="900" />
+            <span class="atelier-plaque">{{ store.copy().atelierPlaque }}</span>
+          </div>
+
+          <div class="gallery-switcher" role="group">
+            <button
+              type="button"
+              class="gallery-tab"
+              [class.is-active]="galleryView() === 'bottle'"
+              data-testid="gallery-bottle"
+              (click)="switchGallery('bottle')"
+            >
+              {{ store.copy().galleryBottleLabel }}
+            </button>
+            <button
+              type="button"
+              class="gallery-tab"
+              [class.is-active]="galleryView() === 'atmosphere'"
+              data-testid="gallery-atmosphere"
+              (click)="switchGallery('atmosphere')"
+            >
+              {{ store.copy().galleryNotesLabel }}
+            </button>
+          </div>
+
+          <div class="perf-metrics">
+            <div class="metric-block">
+              <div class="metric-head">
+                <span>{{ store.copy().detailLongevity }}</span>
+                <strong>{{ store.t(item.longevity) }}</strong>
+              </div>
+              <div class="metric-bars" aria-hidden="true">
+                @for (dot of scoreDots; track dot) {
+                  <span [class.is-filled]="dot <= item.longevityScore"></span>
+                }
+              </div>
+            </div>
+
+            <div class="metric-block">
+              <div class="metric-head">
+                <span>{{ store.copy().detailSillage }}</span>
+                <strong>{{ store.t(item.sillage) }}</strong>
+              </div>
+              <div class="metric-bars" aria-hidden="true">
+                @for (dot of scoreDots; track dot) {
+                  <span [class.is-filled]="dot <= item.sillageScore"></span>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-info-col">
+          <header class="detail-header detail-animate">
+            <p class="kicker">
+              {{ item.indexCode }} · {{ store.t(item.lineLabel) }} · {{ store.t(item.seasonLabel) }}
+            </p>
+            <div class="title-price-row">
+              <h1 class="display-heading detail-title">
+                {{ store.t(item.name) }}
+              </h1>
+              <span class="display-heading final-price" data-testid="detail-price">
+                {{ store.formatPrice(selectedPrice()) }}
+              </span>
+            </div>
+            <p class="detail-hook">{{ store.t(item.hook) }}</p>
+          </header>
+
+          <div class="purchase-box detail-animate">
+            <span class="size-label">{{ store.copy().selectSize }}</span>
+            <div class="size-grid" role="group" [attr.aria-label]="store.copy().selectSize">
+              @for (vol of volumes; track vol) {
+                <button
+                  type="button"
+                  class="size-btn"
+                  [class.is-active]="selectedVolume() === vol"
+                  [attr.data-testid]="'detail-size-' + vol"
+                  (click)="selectVolume(vol)"
+                >
+                  <span>{{ vol }} {{ store.copy().sizeUnit }}</span>
+                  <strong>{{ store.formatPrice(item.prices[vol]) }}</strong>
+                </button>
+              }
+            </div>
+
+            <button
+              type="button"
+              class="btn-quiet-solid add-cta-btn"
+              data-testid="detail-add-to-cart"
+              (click)="addSelectedToCart()"
+            >
+              {{ store.copy().addToCart }} · {{ store.formatPrice(selectedPrice()) }}
+            </button>
+
+            <div class="trust-callout" data-testid="detail-guarantee">
+              <p>{{ store.copy().detailGuarantee }}</p>
+              <span>{{ store.copy().deliveryNote }}</span>
+            </div>
+          </div>
+
+          <div class="split-meta detail-animate">
+            <div class="editorial-section">
+              <h2>{{ store.copy().detailSuits }}</h2>
+              <p>{{ store.t(item.suitsWho) }}</p>
+            </div>
+            <div class="editorial-section">
+              <h2>{{ store.copy().detailOccasions }}</h2>
+              <p>{{ store.t(item.occasions) }}</p>
+            </div>
+          </div>
+
+          <div class="editorial-section detail-animate">
+            <h2>{{ store.copy().detailPyramid }}</h2>
+            <dl class="pyramid-timeline">
+              <div class="timeline-stage">
+                <dt>
+                  <span>{{ store.copy().noteTop }}</span>
+                  <span class="note-time">{{ store.copy().noteTopTime }}</span>
+                </dt>
+                <dd>{{ store.t(item.notes.top) }}</dd>
+              </div>
+              <div class="timeline-stage">
+                <dt>
+                  <span>{{ store.copy().noteHeart }}</span>
+                  <span class="note-time">{{ store.copy().noteHeartTime }}</span>
+                </dt>
+                <dd>{{ store.t(item.notes.heart) }}</dd>
+              </div>
+              <div class="timeline-stage">
+                <dt>
+                  <span>{{ store.copy().noteBase }}</span>
+                  <span class="note-time">{{ store.copy().noteBaseTime }}</span>
+                </dt>
+                <dd>{{ store.t(item.notes.base) }}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="editorial-section detail-animate">
+            <h2>{{ store.copy().detailStory }}</h2>
+            <p>{{ store.t(item.story) }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="related-band">
+        <h2 class="display-heading related-title">{{ store.copy().relatedTitle }}</h2>
+        <div class="related-grid">
+          @for (rel of complementary(); track rel.id) {
+            <a class="related-card" [routerLink]="['/scent', rel.slug]">
+              <div class="related-img seamless-frame">
+                <img [src]="rel.image" [alt]="store.t(rel.name)" width="480" height="360" />
+              </div>
+              <div class="related-info">
+                <span class="related-meta">{{ store.t(rel.lineLabel) }} · {{ store.t(rel.seasonLabel) }}</span>
+                <strong class="display-heading related-name">{{ store.t(rel.name) }}</strong>
+                <span class="related-price">{{ store.copy().startsFrom }} {{ store.formatPrice(rel.prices[30]) }}</span>
+              </div>
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Adaptive Mobile Sticky Purchase Bar (< 720px) -->
+    <div class="mobile-buy-bar" data-testid="mobile-buy-bar">
+      <div class="mobile-buy-meta">
+        <span>{{ store.t(item.name) }} · {{ selectedVolume() }} {{ store.copy().sizeUnit }}</span>
+        <strong class="display-heading">{{ store.formatPrice(selectedPrice()) }}</strong>
+      </div>
+      <button
+        type="button"
+        class="btn-quiet-solid"
+        data-testid="mobile-add-to-cart"
+        (click)="addSelectedToCart()"
+      >
+        {{ store.copy().addToCart }}
+      </button>
+    </div>
+  </section>
+}

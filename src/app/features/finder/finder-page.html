@@ -1,0 +1,192 @@
+<section class="finder-band" data-testid="page-finder">
+  <div class="container finder-shell">
+    <header class="finder-head">
+      <p class="kicker">{{ store.copy().finderEyebrow }}</p>
+      <h1 class="display-heading finder-title">{{ store.copy().finderTitle }}</h1>
+      <p class="finder-lead">{{ store.copy().finderLead }}</p>
+    </header>
+
+    @if (!completed()) {
+      <div class="finder-progress-row">
+        <span class="step-counter" data-testid="finder-step-counter">
+          {{ step() }} {{ store.copy().finderStepOf }} 4
+        </span>
+        <div class="step-bars" aria-hidden="true">
+          @for (s of [1, 2, 3, 4]; track s) {
+            <span [class.is-active]="s <= step()"></span>
+          }
+        </div>
+      </div>
+
+      <div class="finder-stage">
+        @switch (step()) {
+          @case (1) {
+            <h2 class="display-heading step-prompt">
+              {{ store.lang() === 'ar' ? 'في أي أجواء ترتدي هذا العطر غالبًا؟' : 'In what climate do you wear it most?' }}
+            </h2>
+            <div class="choices-grid">
+              @for (item of climateChoices; track item.value) {
+                <button
+                  type="button"
+                  class="choice-card"
+                  [class.is-selected]="climate() === item.value"
+                  [attr.data-testid]="'choice-climate-' + item.value"
+                  (click)="pickClimate(item.value)"
+                >
+                  <strong>{{ store.t(item.label) }}</strong>
+                  <span>{{ store.t(item.hint) }}</span>
+                </button>
+              }
+            </div>
+          }
+
+          @case (2) {
+            <h2 class="display-heading step-prompt">
+              {{ store.lang() === 'ar' ? 'ما المناسبة الأساسية للعطر؟' : 'What is the primary occasion?' }}
+            </h2>
+            <div class="choices-grid">
+              @for (item of occasionChoices; track item.value) {
+                <button
+                  type="button"
+                  class="choice-card"
+                  [class.is-selected]="occasion() === item.value"
+                  [attr.data-testid]="'choice-occasion-' + item.value"
+                  (click)="pickOccasion(item.value)"
+                >
+                  <strong>{{ store.t(item.label) }}</strong>
+                  <span>{{ store.t(item.hint) }}</span>
+                </button>
+              }
+            </div>
+          }
+
+          @case (3) {
+            <h2 class="display-heading step-prompt">
+              {{ store.lang() === 'ar' ? 'أي عائلة عطرية تميل إليها أكثر؟' : 'Which scent character appeals to you most?' }}
+            </h2>
+            <div class="choices-grid">
+              @for (item of moodChoices; track item.value) {
+                <button
+                  type="button"
+                  class="choice-card"
+                  [class.is-selected]="mood() === item.value"
+                  [attr.data-testid]="'choice-mood-' + item.value"
+                  (click)="pickMood(item.value)"
+                >
+                  <strong>{{ store.t(item.label) }}</strong>
+                  <span>{{ store.t(item.hint) }}</span>
+                </button>
+              }
+            </div>
+          }
+
+          @case (4) {
+            <h2 class="display-heading step-prompt">
+              {{ store.lang() === 'ar' ? 'ما مستوى الفوحان والحضور الذي تفضله؟' : 'What level of presence do you prefer?' }}
+            </h2>
+            <div class="choices-grid">
+              @for (item of presenceChoices; track item.value) {
+                <button
+                  type="button"
+                  class="choice-card"
+                  [class.is-selected]="presence() === item.value"
+                  [attr.data-testid]="'choice-presence-' + item.value"
+                  (click)="pickPresence(item.value)"
+                >
+                  <strong>{{ store.t(item.label) }}</strong>
+                  <span>{{ store.t(item.hint) }}</span>
+                </button>
+              }
+            </div>
+          }
+        }
+
+        @if (step() > 1) {
+          <div class="step-nav">
+            <button type="button" class="btn-quiet-line" (click)="goToStep(step() - 1)">
+              {{ store.copy().finderPrev }}
+            </button>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="finder-results-stage" data-testid="finder-results">
+        @if (topMatch(); as best) {
+          <div class="top-match-grid">
+            <div class="top-match-img seamless-frame">
+              <img
+                [src]="best.perfume.image"
+                [alt]="store.t(best.perfume.name)"
+                width="640"
+                height="480"
+              />
+            </div>
+
+            <div class="top-match-info">
+              <div class="persona-banner">
+                <span>{{ store.copy().finderPersonaLabel }}</span>
+                <strong class="display-heading">{{ store.t(best.personaTitle) }}</strong>
+              </div>
+
+              <div class="match-score-row">
+                <span class="match-tag">{{ store.copy().finderTopMatch }}</span>
+                <strong class="match-pct" data-testid="finder-top-score">
+                  {{ best.matchPercent }}% {{ store.copy().finderMatchSuffix }}
+                </strong>
+              </div>
+              <h2 class="display-heading match-name" data-testid="finder-top-name">
+                {{ store.t(best.perfume.name) }}
+              </h2>
+              <p class="match-meta">
+                {{ store.t(best.perfume.lineLabel) }} · {{ store.t(best.perfume.seasonLabel) }}
+              </p>
+
+              <div class="why-box">
+                <h3>{{ store.copy().finderWhyTitle }}</h3>
+                <ul>
+                  @for (reason of best.reasons; track reason.en) {
+                    <li>{{ store.t(reason) }}</li>
+                  }
+                </ul>
+              </div>
+
+              <div class="match-notes-strip">
+                <div><span>{{ store.copy().noteTop }}</span><strong>{{ store.t(best.perfume.notes.top) }}</strong></div>
+                <div><span>{{ store.copy().noteHeart }}</span><strong>{{ store.t(best.perfume.notes.heart) }}</strong></div>
+                <div><span>{{ store.copy().noteBase }}</span><strong>{{ store.t(best.perfume.notes.base) }}</strong></div>
+              </div>
+
+              <div class="match-actions">
+                <a
+                  class="btn-quiet-solid"
+                  [routerLink]="['/scent', best.perfume.slug]"
+                  data-testid="finder-preview-link"
+                >
+                  {{ store.copy().finderPreviewCta }}
+                </a>
+                <button type="button" class="btn-quiet-line" (click)="restart()">
+                  {{ store.copy().finderRestart }}
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+
+        @if (altMatch(); as alt) {
+          <div class="alt-match-row">
+            <div>
+              <span class="alt-tag">
+                {{ store.copy().finderAltMatch }} · {{ alt.matchPercent }}% {{ store.copy().finderMatchSuffix }}
+              </span>
+              <strong class="display-heading alt-name">{{ store.t(alt.perfume.name) }}</strong>
+              <p class="alt-hook">{{ store.t(alt.perfume.hook) }}</p>
+            </div>
+            <a class="link-editorial" [routerLink]="['/scent', alt.perfume.slug]">
+              {{ store.copy().finderPreviewCta }}
+            </a>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>

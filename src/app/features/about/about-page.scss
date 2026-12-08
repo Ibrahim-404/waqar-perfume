@@ -1,0 +1,165 @@
+.about-band {
+  padding: clamp(3rem, 7vh, 5rem) 0 5.5rem;
+}
+
+.about-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding-bottom: clamp(3rem, 7vh, 4.5rem);
+  border-bottom: 1px solid var(--gold-hairline);
+}
+
+.about-title {
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  margin-bottom: 1.25rem;
+}
+
+.about-p {
+  font-size: 0.96rem;
+  font-weight: 300;
+  color: var(--ivory-muted);
+  margin-bottom: 1rem;
+}
+
+.about-cta {
+  margin-top: 1.75rem;
+}
+
+.about-visual {
+  aspect-ratio: 4 / 3;
+}
+
+.pillars-grid {
+  list-style: none;
+  margin: clamp(2.5rem, 6vh, 4rem) 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.pillar-item {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.pillar-num {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  color: var(--gold);
+}
+
+.pillar-title {
+  font-size: 1.38rem;
+}
+
+.pillar-body {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--ivory-muted);
+}
+
+.ingredients-triptych {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 4rem;
+}
+
+.triptych-card {
+  aspect-ratio: 4 / 3;
+}
+
+.packaging-band {
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--gold-hairline);
+  border-bottom: 1px solid var(--gold-hairline);
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: center;
+  gap: 2rem;
+}
+
+.pack-title,
+.faq-heading {
+  font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+  margin-bottom: 0.85rem;
+}
+
+.concierge-box {
+  padding: 1.6rem;
+  background: linear-gradient(135deg, rgba(201, 168, 106, 0.09) 0%, rgba(14, 11, 9, 0.96) 100%);
+  border: 1px solid var(--gold-hairline-strong);
+  border-radius: 2px;
+  display: grid;
+  gap: 0.9rem;
+  justify-items: start;
+}
+
+.concierge-box span {
+  font-size: 0.92rem;
+  color: var(--ivory);
+}
+
+.faq-band {
+  padding-top: 4rem;
+}
+
+.faq-list {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--gold-hairline);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--gold-hairline);
+}
+
+.faq-trigger {
+  width: 100%;
+  min-height: 54px;
+  padding: 1.1rem 0;
+  background: transparent;
+  border: 0;
+  color: var(--ivory);
+  font-size: 1rem;
+  text-align: start;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+}
+
+.faq-item.is-open .faq-trigger {
+  color: var(--gold-bright);
+}
+
+.faq-sign {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.faq-answer {
+  padding-bottom: 1.25rem;
+  font-size: 0.92rem;
+  font-weight: 300;
+  color: var(--ivory-muted);
+  max-width: 72ch;
+}
+
+@media (max-width: 1023px) {
+  .about-hero,
+  .packaging-band {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 719px) {
+  .pillars-grid,
+  .ingredients-triptych {
+    grid-template-columns: 1fr;
+  }
+}

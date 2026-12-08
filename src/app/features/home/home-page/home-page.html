@@ -1,0 +1,134 @@
+<div class="home-page">
+  <!-- Act I: Quiet Full-Viewport Editorial Hero -->
+  <section class="hero-band" data-testid="section-hero">
+    <div class="container hero-layout">
+      <div class="hero-copy">
+        <p class="kicker hero-reveal">{{ store.copy().heroEyebrow }}</p>
+        <h1 class="display-heading hero-heading hero-reveal">
+          <span class="hero-mark">{{ store.copy().heroMark }}</span>
+          <span class="hero-sub">{{ store.copy().heroTitle }}</span>
+        </h1>
+        <p class="hero-lead hero-reveal">{{ store.copy().heroLead }}</p>
+        <div class="hero-ctas hero-reveal">
+          <a class="btn-quiet-solid" routerLink="/collection">
+            {{ store.copy().heroCtaPrimary }}
+          </a>
+          <a class="btn-quiet-line" routerLink="/finder">
+            {{ store.copy().heroCtaSecondary }}
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual-wrap seamless-frame">
+        <img
+          src="/images/hero-flacon.jpg"
+          [alt]="store.copy().heroMark + ' — ' + store.copy().heroTitle"
+          width="720"
+          height="960"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Act II: Signature Boutique Gallery with Sensory Mood Hover Cross-Fade -->
+  <section class="featured-band" data-testid="section-featured">
+    <div class="container">
+      <div class="band-header">
+        <div>
+          <p class="kicker">{{ store.copy().featuredEyebrow }}</p>
+          <h2 class="display-heading band-title">{{ store.copy().featuredTitle }}</h2>
+        </div>
+        <a class="link-editorial" routerLink="/collection">
+          {{ store.copy().featuredViewAll }}
+        </a>
+      </div>
+
+      <div class="featured-grid">
+        @for (perfume of featuredPerfumes; track perfume.id) {
+          <a
+            class="featured-card scent-swap-card"
+            [routerLink]="['/scent', perfume.slug]"
+            [attr.data-testid]="'featured-' + perfume.id"
+          >
+            <div class="featured-visual scent-swap-visual seamless-frame">
+              <img
+                class="img-primary"
+                [src]="perfume.image"
+                [alt]="store.t(perfume.name)"
+                width="640"
+                height="480"
+              />
+              <img
+                class="img-atmosphere"
+                [src]="perfume.atmosphereImage"
+                [alt]="store.t(perfume.notes.heart)"
+                width="640"
+                height="480"
+              />
+              <div class="hover-notes" aria-hidden="true">
+                <span>{{ store.t(perfume.notes.top) }}</span>
+                <span>{{ store.t(perfume.notes.base) }}</span>
+              </div>
+            </div>
+
+            <div class="featured-info">
+              <span class="featured-meta">
+                {{ store.t(perfume.lineLabel) }} · {{ store.t(perfume.seasonLabel) }}
+              </span>
+              <h3 class="display-heading featured-name">{{ store.t(perfume.name) }}</h3>
+              <p class="featured-hook">{{ store.t(perfume.hook) }}</p>
+              <div class="featured-foot">
+                <span class="featured-price">
+                  {{ store.copy().startsFrom }} {{ store.formatPrice(perfume.prices[30]) }}
+                </span>
+                <span class="featured-cta">{{ store.copy().previewBtn }}</span>
+              </div>
+            </div>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Act III: Balanced Golden Sample Guarantee & Scent Finder Strip -->
+  <section class="invitations-band" data-testid="section-invitations">
+    <div class="container invitations-stack">
+      <div class="invitations-layout">
+        <div class="invitations-visual seamless-frame editorial-split-item">
+          <img
+            src="/images/about-atelier.jpg"
+            [alt]="store.copy().guaranteeTitle"
+            width="640"
+            height="480"
+          />
+          <span class="atelier-plaque">{{ store.copy().atelierPlaque }}</span>
+        </div>
+
+        <div class="editorial-split-item split-block" data-testid="guarantee-block">
+          <p class="kicker">{{ store.copy().guaranteeEyebrow }}</p>
+          <h2 class="display-heading split-title">{{ store.copy().guaranteeTitle }}</h2>
+          <p class="split-body">{{ store.copy().guaranteeBody }}</p>
+          <ul class="guarantee-list">
+            <li>{{ store.copy().guaranteeBadge1 }}</li>
+            <li>{{ store.copy().guaranteeBadge2 }}</li>
+            <li>{{ store.copy().guaranteeBadge3 }}</li>
+          </ul>
+          <a class="link-editorial" routerLink="/about">
+            {{ store.copy().guaranteeCta }}
+          </a>
+        </div>
+      </div>
+
+      <div class="editorial-split-item finder-invite-strip">
+        <div>
+          <p class="kicker">{{ store.copy().splitFinderEyebrow }}</p>
+          <h2 class="display-heading split-title">{{ store.copy().splitFinderTitle }}</h2>
+          <p class="split-body">{{ store.copy().splitFinderBody }}</p>
+        </div>
+        <a class="btn-quiet-line" routerLink="/finder">
+          {{ store.copy().splitFinderCta }}
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
